@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>María del Pilar Sánchez — Full Stack Engineer</title>
+<meta name="description" content="María del Pilar Sánchez, full stack engineer in Mexico City. Python, React, Vue. Projects, CV and blog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f6f3ec; --paper: #fffdf8; --ink: #1d2320; --muted: #66706a;
+    --accent: #2f5240; --accent-soft: #e3ebe4; --warm: #b07a3c; --rule: #dcd8cd;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif;
+         font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
+
+  /* language toggle */
+  html[data-lang="en"] [lang="es"]:not(html), html[data-lang="es"] [lang="en"]:not(html) { display: none !important; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  nav.scrolled { border-bottom-color: var(--rule); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .mark { font-family: "Crimson Text", serif; font-weight: 600; font-size: 22px; color: var(--accent); text-decoration: none; }
+  nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; align-items: center; }
+  nav ul a { color: var(--ink); text-decoration: none; font-size: 15px; }
+  nav ul a:hover { color: var(--accent); }
+  .lang { border: 1px solid var(--rule); background: var(--paper); border-radius: 999px; padding: 4px 12px;
+          font: inherit; font-size: 13px; letter-spacing: .06em; cursor: pointer; color: var(--muted); }
+  .lang b { color: var(--accent); }
+
+  header.hero { padding: 96px 0 72px; }
+  .eyebrow { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--warm); font-weight: 500; margin: 0 0 18px; }
+  h1 { font-family: "Crimson Text", serif; font-weight: 600; font-size: clamp(44px, 7vw, 76px); line-height: 1.02;
+       color: var(--accent); margin: 0; letter-spacing: -0.01em; }
+  .lede { font-size: 21px; max-width: 640px; margin: 26px 0 34px; color: #343b37; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; text-decoration: none;
+         font-size: 15px; font-weight: 500; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.primary:hover { background: #24402f; }
+  .btn.ghost { color: var(--accent); background: transparent; }
+  .btn.ghost:hover { background: var(--accent-soft); }
+
+  section { padding: 72px 0; border-top: 1px solid var(--rule); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 36px; }
+  h2 { font-family: "Crimson Text", serif; font-weight: 600; font-size: 40px; margin: 0; color: var(--ink); }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .card { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 26px 26px 22px;
+          display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 30px -18px rgba(29,35,32,.35); }
+  .card .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .card .top { gap: 12px; }
+  .card h3 { white-space: nowrap; font-family: "Crimson Text", serif; font-size: 28px; margin: 0; font-weight: 600; color: var(--accent); }
+  .tag { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px;
+         background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+  .tag.wip { background: #f3e7d6; color: #8a5c26; }
+  .card p { margin: 0 0 18px; color: #3a413d; font-size: 16px; }
+  .card .link { margin-top: auto; font-size: 15px; font-weight: 500; text-decoration: none; }
+  .card .link.off { color: var(--muted); font-weight: 400; }
+
+  .cv { display: grid; grid-template-columns: 1fr 280px; gap: 48px; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 130px 1fr; gap: 18px; padding: 14px 0; border-bottom: 1px dashed var(--rule); }
+  .timeline li:last-child { border-bottom: 0; }
+  .when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .what b { display: block; font-weight: 700; }
+  .what > span { color: var(--muted); font-size: 15px; }
+  .aside { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 24px; align-self: start; }
+  .aside h4 { margin: 0 0 8px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .aside p { margin: 0 0 18px; font-size: 15px; color: #3a413d; }
+  .aside .btn { width: 100%; justify-content: center; margin-bottom: 10px; }
+
+  .blog-empty { background: var(--paper); border: 1px dashed var(--rule); border-radius: 14px; padding: 36px; text-align: center; color: var(--muted); }
+  .blog-empty p { margin: 0; }
+
+  footer { border-top: 1px solid var(--rule); padding: 48px 0 64px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  footer .links { display: flex; gap: 22px; }
+  footer a { color: var(--ink); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  footer small { color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .card h3 { font-size: 24px; }
+    .card { padding: 22px 20px 20px; }
+    .tag { font-size: 11px; padding: 3px 8px; }
+    nav ul li.hide-sm { display: none; }
+    .projects, .cv { grid-template-columns: 1fr; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    header.hero { padding: 64px 0 52px; }
+    .sec-head { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="mark" href="#">Pili Sánchez</a>
+    <ul>
+      <li class="hide-sm"><a href="#projects"><span lang="en">Projects</span><span lang="es">Proyectos</span></a></li>
+      <li class="hide-sm"><a href="#cv">CV</a></li>
+      <li class="hide-sm"><a href="#blog">Blog</a></li>
+      <li><button class="lang" id="langBtn" aria-label="Switch language"><span lang="en"><b>EN</b> · ES</span><span lang="es">EN · <b>ES</b></span></button></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span lang="en">Full Stack Engineer · Mexico City</span><span lang="es">Ingeniera Full Stack · Ciudad de México</span></p>
+    <h1>María del Pilar<br>Sánchez Castillejos</h1>
+    <p class="lede">
+      <span lang="en">I build web products end to end, mainly with Python, React and Vue. Six years across Etsy, startups and consulting; now founding engineer at DAG Chains and building my own projects.</span>
+      <span lang="es">Construyo productos web de punta a punta, principalmente con Python, React y Vue. Seis años entre Etsy, startups y consultoría; hoy soy founding engineer en DAG Chains y desarrollo mis propios proyectos.</span>
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#projects"><span lang="en">See projects</span><span lang="es">Ver proyectos</span></a>
+      <a class="btn ghost" href="mailto:sanchezpili6@gmail.com"><span lang="en">Get in touch</span><span lang="es">Contacto</span></a>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2><span lang="en">Projects</span><span lang="es">Proyectos</span></h2>
+      <p><span lang="en">Things I've built or am building.</span><span lang="es">Lo que he construido o estoy construyendo.</span></p>
+    </div>
+    <div class="projects">
+
+      <article class="card">
+        <div class="top"><h3>DAG Chains</h3><span class="tag">Founding Engineer</span></div>
+        <p><span lang="en">Managed Apache Airflow: write DAGs and deploy them in seconds, with the full Airflow UI and no servers to babysit. I built the Stripe subscriptions and checkout.</span><span lang="es">Apache Airflow administrado: escribe DAGs y despliégalos en segundos, con la interfaz completa de Airflow y sin servidores que cuidar. Implementé las suscripciones y el checkout con Stripe.</span></p>
+        <a class="link" href="https://dagchains.com" target="_blank" rel="noopener">dagchains.com ↗</a>
+      </article>
+
+      <article class="card">
+        <div class="top"><h3>Funga</h3><span class="tag wip"><span lang="en">MVP in progress</span><span lang="es">MVP en desarrollo</span></span></div>
+        <p><span lang="en">Makes mushroom cultivation easier for small and large growers: optimal temperature and humidity per crop, check-in reminders and fruiting-time estimates.</span><span lang="es">Facilita el cultivo de hongos para pequeños y grandes productores: temperatura y humedad óptimas por cultivo, recordatorios de revisión y estimado de fructificación.</span></p>
+        <span class="link off"><span lang="en">Coming soon</span><span lang="es">Muy pronto</span></span>
+      </article>
+
+      <article class="card">
+        <div class="top"><h3>Looms</h3><span class="tag wip"><span lang="en">In progress</span><span lang="es">En desarrollo</span></span></div>
+        <p><span lang="en">Every book, series or movie becomes a 2D room: characters, a corkboard and a record player with the songs tied to the story. Rooms are versioned like git, so a reread can branch.</span><span lang="es">Cada libro, serie o película se vuelve un cuarto 2D: personajes, un tablero de corcho y un tocadiscos con las canciones de la historia. Los cuartos tienen versiones tipo git, así una relectura puede ser una rama.</span></p>
+        <span class="link off"><span lang="en">Coming soon</span><span lang="es">Muy pronto</span></span>
+      </article>
+
+      <article class="card">
+        <div class="top"><h3>KOF</h3><span class="tag"><span lang="en">Live · a gift</span><span lang="es">En línea · un regalo</span></span></div>
+        <p><span lang="en">“Kobo Oficial de la Federación”: a hub I built for my dad's new Kobo. Bookstores, a form to request books from me, PDF-to-ePub with Calibre, and each day's Diario Oficial delivered as an ebook.</span><span lang="es">“Kobo Oficial de la Federación”: un portal que le hice a mi papá para su Kobo nueva. Tiendas de libros, un formulario para pedirme libros, conversión de PDF a ePub con Calibre y el Diario Oficial de cada día como ebook.</span></p>
+        <a class="link" href="https://kof.sanchezpili.com" target="_blank" rel="noopener">kof.sanchezpili.com ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>CV</h2>
+      <p><span lang="en">Python · TypeScript · JavaScript · React · Vue · PHP · Flutter</span><span lang="es">Python · TypeScript · JavaScript · React · Vue · PHP · Flutter</span></p>
+    </div>
+    <div class="cv">
+      <ul class="timeline">
+        <li><div class="when">2026 — <span lang="en">now</span><span lang="es">hoy</span></div><div class="what"><b>Founding Engineer · DAG Chains</b><span lang="en">Stripe billing in Python, company setup.</span><span lang="es">Cobros con Stripe en Python, constitución de la empresa.</span></div></li>
+        <li><div class="when">2026</div><div class="what"><b><span lang="en">Engineering Consultant</span><span lang="es">Consultora de Ingeniería</span> · Darovi</b><span lang="en">On-site discovery in three cities; RAG tender app front end; staff-allocation system.</span><span lang="es">Levantamiento en sitio en tres ciudades; front end de app de licitaciones con RAG; sistema de asignación de personal.</span></div></li>
+        <li><div class="when">2022 — 2025</div><div class="what"><b><span lang="en">Software Engineer</span><span lang="es">Ingeniera de Software</span> · Etsy</b><span lang="en">Shipping cost and pricing: carrier integrations and clearer shipping costs for sellers.</span><span lang="es">Costos de envío y precios: integraciones con paqueterías y costos más claros para vendedores.</span></div></li>
+        <li><div class="when">2021 — 2022</div><div class="what"><b><span lang="en">Full Stack Developer</span><span lang="es">Desarrolladora Full Stack</span> · Urbvan</b><span lang="en">Route assignment, driver payments and quotes in Vue + Python.</span><span lang="es">Asignación de rutas, pagos a conductores y cotizaciones en Vue + Python.</span></div></li>
+        <li><div class="when">2021</div><div class="what"><b><span lang="en">Software Engineer Intern</span><span lang="es">Becaria de Ingeniería de Software</span> · Teia Cloud</b><span lang="en">SaaS for pest-control services (React, GraphQL, MongoDB).</span><span lang="es">SaaS para servicios de control de plagas (React, GraphQL, MongoDB).</span></div></li>
+        <li><div class="when">2020 — 2021</div><div class="what"><b><span lang="en">Full Stack Engineer</span><span lang="es">Ingeniera Full Stack</span> · Ideen MX</b><span lang="en">Flutter cycle-tracking app (100+ users) and a Vue.js app for doctors.</span><span lang="es">App en Flutter de seguimiento del ciclo (100+ usuarias) y app en Vue.js para médicos.</span></div></li>
+      </ul>
+      <aside class="aside">
+        <h4><span lang="en">Education</span><span lang="es">Educación</span></h4>
+        <p><span lang="en" style="display:block">B.S. Computer Systems Engineering, Tecnológico de Monterrey</span><span lang="en" style="display:block;margin-top:8px">Diploma in School Psychopedagogy, Universidad Anáhuac</span><span lang="es" style="display:block">Ingeniería en Sistemas Computacionales, Tecnológico de Monterrey</span><span lang="es" style="display:block;margin-top:8px">Diplomado en Psicopedagogía Escolar, Universidad Anáhuac</span></p>
+        <h4><span lang="en">Download</span><span lang="es">Descargar</span></h4>
+        <a class="btn primary" href="cv/CV_Maria_del_Pilar_Sanchez_EN.pdf" download>CV · English</a>
+        <a class="btn ghost" href="cv/CV_Maria_del_Pilar_Sanchez_ES.pdf" download>CV · Español</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="blog">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Blog</h2>
+      <p><span lang="en">Notes on building, learning and teaching.</span><span lang="es">Notas sobre construir, aprender y enseñar.</span></p>
+    </div>
+    <div class="blog-empty">
+      <p><span lang="en">First posts coming soon.</span><span lang="es">Las primeras entradas vienen pronto.</span></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="mailto:sanchezpili6@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/sanchezpili6" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <small>© 2026 María del Pilar Sánchez Castillejos</small>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    function setLang(l) {
+      root.setAttribute('data-lang', l);
+      root.setAttribute('lang', l);
+      try { localStorage.setItem('lang', l); } catch (e) {}
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    setLang(saved || ((navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en'));
+    document.getElementById('langBtn').addEventListener('click', function () {
+      setLang(root.getAttribute('data-lang') === 'en' ? 'es' : 'en');
+    });
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 8); });
+  })();
+</script>
+</body>
+</html>
