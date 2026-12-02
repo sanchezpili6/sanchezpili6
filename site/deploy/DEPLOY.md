@@ -19,7 +19,7 @@ Dos consecuencias del cambio de dominio:
 
 ## 1. DNS: crear el subdominio
 
-En DigitalOcean → Networking → Domains → `sanchezpili.com` (o en tu registrador, donde estén los DNS):
+En Namecheap → Domain List → `sanchezpili.com` → Advanced DNS (hecho el 2026-12-02):
 
 | Tipo | Nombre | Valor | TTL |
 | --- | --- | --- | --- |
@@ -109,3 +109,57 @@ rm /etc/nginx/sites-enabled/sanchezpili.com
 cp /root/kof.nginx.bak /etc/nginx/sites-available/kof
 nginx -t && systemctl reload nginx
 ```
+
+## 6. Despliegue automático (GitHub Actions)
+
+Con esto, cada push a `main` que cambie algo en `site/` (fuera de `site/deploy/`) sube el sitio solo. El workflow está en `.github/workflows/deploy-site.yml`. Hazlo **después** de que los pasos 1–5 funcionen.
+
+Las configs de nginx no se despliegan solas: si cambias un `.conf`, aplícalo a mano como en el paso 3.
+
+### 6.1 En el droplet: usuario que solo puede escribir el sitio
+
+```bash
+adduser --disabled-password --gecos "" deploy
+chown -R deploy:deploy /var/www/sanchezpili
+install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
+which rsync || apt-get install -y rsync
+```
+
+### 6.2 En tu Mac: llave solo para el deploy
+
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/sanchezpili_deploy -C "github-actions-deploy" -N ""
+```
+
+Pasa la llave **pública** al usuario `deploy`:
+
+```bash
+cat ~/.ssh/sanchezpili_deploy.pub | ssh root@104.236.198.124 'cat >> /home/deploy/.ssh/authorized_keys && chown deploy:deploy /home/deploy/.ssh/authorized_keys && chmod 600 /home/deploy/.ssh/authorized_keys'
+```
+
+Pruébala (debe entrar sin pedir contraseña):
+
+```bash
+ssh -i ~/.ssh/sanchezpili_deploy deploy@104.236.198.124 'ls /var/www/sanchezpili'
+```
+
+### 6.3 En GitHub: tres secrets
+
+Repo `sanchezpili6` → Settings → Secrets and variables → Actions → New repository secret:
+
+| Nombre | Valor |
+| --- | --- |
+| `DEPLOY_HOST` | `104.236.198.124` |
+| `DEPLOY_KEY` | todo el contenido de `~/.ssh/sanchezpili_deploy` (la **privada**, incluidas las líneas `BEGIN`/`END`) |
+| `DEPLOY_KNOWN_HOSTS` | la salida de `ssh-keyscan -t ed25519 104.236.198.124` |
+
+Para copiar la llave privada sin abrirla: `pbcopy < ~/.ssh/sanchezpili_deploy`. Nunca la subas al repo.
+
+### 6.4 Probar
+
+GitHub → Actions → **Deploy site** → Run workflow. Debe terminar en verde y mostrar `sanchezpili.com: 200`.
+
+### Qué revisa el workflow
+
+- Que `site/cv/*.pdf` sea idéntico a `cv/*.pdf`. Si regeneraste el CV y olvidaste copiarlo a `site/cv/`, falla antes de subir nada.
+- Que después de subir, `https://sanchezpili.com/` y el PDF del CV respondan 200.
