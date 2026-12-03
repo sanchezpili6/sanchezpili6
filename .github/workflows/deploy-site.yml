@@ -1,0 +1,61 @@
+# Publica site/ en sanchezpili.com cada vez que hay push a main.
+# Pasos para configurarlo (usuario deploy, llaves y secrets): site/deploy/DEPLOY.md, sección 6.
+# Las configs de nginx (site/deploy/) NO se despliegan aquí: se aplican a mano.
+
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "!site/deploy/**"
+      - ".github/workflows/deploy-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar que los PDFs del CV estén al día
+        run: |
+          for f in cv/*.pdf; do
+            if ! cmp -s "$f" "site/$f"; then
+              echo "::error::site/$f no coincide con $f. Copia el PDF regenerado a site/cv/."
+              exit 1
+            fi
+          done
+
+      - name: Preparar SSH
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Subir site/ al droplet
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+        run: |
+          rsync -rlz --delete --chmod=D755,F644 \
+            --exclude deploy --exclude .DS_Store \
+            -e "ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
+            site/ "deploy@${DEPLOY_HOST}:/var/www/sanchezpili/"
+
+      - name: Comprobar que el sitio responde
+        run: |
+          curl -fsS -o /dev/null -w "sanchezpili.com: %{http_code}\n" https://sanchezpili.com/
+          curl -fsS -o /dev/null -w "CV EN: %{http_code}\n" https://sanchezpili.com/cv/CV_Maria_del_Pilar_Sanchez_EN.pdf
