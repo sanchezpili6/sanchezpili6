@@ -1,8 +1,14 @@
 ### Hi there 👋
 
-- 🌱 I’m getting a diploma in educational psychology
+- 🎓 Diploma in educational psychology (Universidad Anáhuac, 2026)
 - 😄 Pronouns: she/her
 - ⚡ Fun fact: I want to be both an SE and a Mycologist 
+
+### 🍄 Currently building: [Funga](https://funga.sanchezpili.com)
+
+Funga makes mushroom cultivation easier for small and large growers: log conditions and growth by hand, get reminders based on each species, and compare varieties. Built with Python (FastAPI, PostgreSQL) and React + TypeScript.
+
+👉 **Try it live at [funga.sanchezpili.com](https://funga.sanchezpili.com)**
 
 ### My GitHub stats:  
 
