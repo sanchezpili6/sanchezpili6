@@ -66,6 +66,11 @@
   .card p { margin: 0 0 18px; color: #3a413d; font-size: 16px; }
   .card .link { margin-top: auto; font-size: 15px; font-weight: 500; text-decoration: none; }
   .card .link.off { color: var(--muted); font-weight: 400; }
+  .card.wide { grid-column: 1 / -1; }
+  .card .links { display: flex; gap: 22px; flex-wrap: wrap; margin-top: auto; }
+  .card .links .link { margin-top: 0; }
+  footer a.coffee { color: var(--warm); font-weight: 500; }
+  footer a.coffee:hover { color: var(--accent); }
 
   .cv { display: grid; grid-template-columns: 1fr 280px; gap: 48px; }
   .timeline { list-style: none; margin: 0; padding: 0; }
@@ -84,7 +89,7 @@
 
   footer { border-top: 1px solid var(--rule); padding: 48px 0 64px; }
   footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
-  footer .links { display: flex; gap: 22px; }
+  footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
   footer a { color: var(--ink); text-decoration: none; }
   footer a:hover { color: var(--accent); }
   footer small { color: var(--muted); }
@@ -162,6 +167,15 @@
         <a class="link" href="https://kof.sanchezpili.com" target="_blank" rel="noopener">kof.sanchezpili.com ↗</a>
       </article>
 
+      <article class="card wide">
+        <div class="top"><h3>Sello Libre</h3><span class="tag"><span lang="en">Live · Open source</span><span lang="es">En línea · Código abierto</span></span></div>
+        <p><span lang="en">Generates the key (.key) and request (.req) for Mexico's SAT digital seal certificate (CSD) right in the browser: no Windows, no Java, nothing sent anywhere. It replaces the SAT's Certifica, works offline and ships as a single HTML file with published hashes so anyone can verify the build.</span><span lang="es">Genera la llave (.key) y el requerimiento (.req) del Certificado de Sello Digital del SAT en el navegador: sin Windows, sin Java y sin enviar nada a ningún lado. Reemplaza a Certifica, funciona sin internet y se descarga como un solo HTML con hashes publicados para que cualquiera verifique el build.</span></p>
+        <div class="links">
+          <a class="link" href="https://sello.sanchezpili.com" target="_blank" rel="noopener">sello.sanchezpili.com ↗</a>
+          <a class="link" href="https://github.com/sanchezpili6/sello-libre" target="_blank" rel="noopener"><span lang="en">Source code</span><span lang="es">Código</span> ↗</a>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -209,6 +223,7 @@
     <div class="links">
       <a href="mailto:sanchezpili6@gmail.com">Email</a>
       <a href="https://linkedin.com/in/sanchezpili6" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="coffee" href="https://buymeacoffee.com/sanchezpili6" target="_blank" rel="noopener">☕ <span lang="en">Buy me a coffee</span><span lang="es">Invítame un café</span></a>
     </div>
     <small>© 2026 María del Pilar Sánchez Castillejos</small>
   </div>
