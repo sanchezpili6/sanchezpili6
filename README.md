@@ -8,7 +8,7 @@
 
 Funga makes mushroom cultivation easier for small and large growers: log conditions and growth by hand, get reminders based on each species, and compare varieties. Built with Python (FastAPI, PostgreSQL) and React + TypeScript.
 
-👉 **Try it live at [funga.sanchezpili.com](https://funga.sanchezpili.com)**
+👉 **Try it live at [funga.mx](https://funga.mx)**
 
 ### My GitHub stats:  
 
